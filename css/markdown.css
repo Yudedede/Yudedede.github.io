@@ -1,0 +1,29 @@
+mark.markdown-highlight {
+  background: var(--highlight-background, #fff0a6);
+  color: inherit;
+  padding: 0;
+}
+
+.markdown-highlight--red { --highlight-background: #f4c2cc; }
+.markdown-highlight--orange { --highlight-background: #f8d5ae; }
+.markdown-highlight--yellow { --highlight-background: #fff0a6; }
+.markdown-highlight--green { --highlight-background: #c7e8c1; }
+.markdown-highlight--blue { --highlight-background: #bfd9f3; }
+.markdown-highlight--purple { --highlight-background: #e5d2f5; }
+
+.markdown-content pre {
+  overflow: auto;
+  background: #f7f7f7;
+  border-radius: 0.35rem;
+  color: #242424;
+}
+
+.markdown-content pre code {
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 0.91rem;
+}
+
+#articleContent .code-area::after { content: none; }
