@@ -466,28 +466,28 @@
         <div class="card-content article-card-content">
             <div id="articleContent" class="markdown-content">
                 <h1 id="递归函数（Recursive-Function）"><a href="#递归函数（Recursive-Function）" class="headerlink" title="递归函数（Recursive Function）"></a>递归函数（Recursive Function）</h1><p>用普通循环写：</p>
-<pre><code class="highlight JavaScript" data-language="JavaScript"><span class="keyword">function</span> <span class="title function_">sum</span>(<span class="params">n</span>) &#123;
-  <span class="keyword">let</span> total = <span class="number">0</span>;
+<pre><code class="hljs JavaScript" data-language="JavaScript"><span class="hljs-keyword">function</span> <span class="hljs-title function_">sum</span>(<span class="hljs-params">n</span>) &#123;
+  <span class="hljs-keyword">let</span> total = <span class="hljs-number">0</span>;
 
-  <span class="keyword">for</span> (<span class="keyword">let</span> i = <span class="number">1</span>; i &lt;= n; i++) &#123;
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++) &#123;
     total += i;
   &#125;
 
-  <span class="keyword">return</span> total;
+  <span class="hljs-keyword">return</span> total;
 &#125;
 
-<span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="title function_">sum</span>(<span class="number">5</span>)); <span class="comment">// 15</span></code></pre>
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title function_">sum</span>(<span class="hljs-number">5</span>)); <span class="hljs-comment">// 15</span></code></pre>
 
 <p>现在我们不用循环，试试递归。</p>
-<pre><code class="highlight JavaScript" data-language="JavaScript"><span class="keyword">function</span> <span class="title function_">sum</span>(<span class="params">n</span>) &#123;
-  <span class="keyword">if</span> (n === <span class="number">1</span>) &#123;
-    <span class="keyword">return</span> <span class="number">1</span>;
+<pre><code class="hljs JavaScript" data-language="JavaScript"><span class="hljs-keyword">function</span> <span class="hljs-title function_">sum</span>(<span class="hljs-params">n</span>) &#123;
+  <span class="hljs-keyword">if</span> (n === <span class="hljs-number">1</span>) &#123;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;
   &#125;
 
-  <span class="keyword">return</span> n + <span class="title function_">sum</span>(n - <span class="number">1</span>);
+  <span class="hljs-keyword">return</span> n + <span class="hljs-title function_">sum</span>(n - <span class="hljs-number">1</span>);
 &#125;
 
-<span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="title function_">sum</span>(<span class="number">5</span>)); <span class="comment">// 15</span></code></pre>
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title function_">sum</span>(<span class="hljs-number">5</span>)); <span class="hljs-comment">// 15</span></code></pre>
 
 
 
@@ -500,7 +500,7 @@
 <h2 id="二、递归函数的两个核心组成部分"><a href="#二、递归函数的两个核心组成部分" class="headerlink" title="二、递归函数的两个核心组成部分"></a>二、递归函数的两个核心组成部分</h2><p>一个完整的递归函数通常包含两个重要部分。</p>
 <h3 id="递归出口（Base-Case）"><a href="#递归出口（Base-Case）" class="headerlink" title="递归出口（Base Case）"></a>递归出口（Base Case）</h3><p>递归出口是指问题已经简单到可以直接得到答案，不需要继续调用自身的情况。</p>
 <p>例如：</p>
-<pre><div class="caption"><span>Text</span></div><code class="highlight Plain" data-language="Plain">if (n === 0) &#123;
+<pre><div class="caption"><span>Text</span></div><code class="hljs Plain" data-language="Plain">if (n === 0) &#123;
   return 1;
 &#125;</code></pre>
 
@@ -508,7 +508,7 @@
 <p>如果没有递归出口，函数就会不断调用自己。</p>
 <h3 id="递归关系（Recursive-Case）"><a href="#递归关系（Recursive-Case）" class="headerlink" title="递归关系（Recursive Case）"></a>递归关系（Recursive Case）</h3><p>递归关系是指将当前问题转化为一个规模更小的同类问题，并通过再次调用函数来解决。</p>
 <p>例如：</p>
-<pre><div class="caption"><span>Text</span></div><code class="highlight Plain" data-language="Plain">return n + sum(n - 1);</code></pre>
+<pre><div class="caption"><span>Text</span></div><code class="hljs Plain" data-language="Plain">return n + sum(n - 1);</code></pre>
 
 <h2 id="三、使用递归判断奇数和偶数"><a href="#三、使用递归判断奇数和偶数" class="headerlink" title="三、使用递归判断奇数和偶数"></a>三、使用递归判断奇数和偶数</h2><h3 id="题目描述"><a href="#题目描述" class="headerlink" title="题目描述"></a>题目描述</h3><p>定义一个递归函数 <code>isEven</code>，接收一个正整数，判断它是奇数还是偶数，并返回一个布尔值（Boolean）。</p>
 <p>题目给出了以下判断规则：</p>
@@ -522,46 +522,46 @@
 <li><p>7 5 3 1</p>
 </li>
 </ul>
-<h3 id="代码实现"><a href="#代码实现" class="headerlink" title="代码实现"></a>代码实现</h3><pre><code class="highlight JavaScript" data-language="JavaScript"><span class="keyword">function</span> <span class="title function_">isEven</span>(<span class="params">n</span>) &#123;
-  <span class="keyword">if</span> (n === <span class="number">0</span>) &#123;
-    <span class="keyword">return</span> <span class="literal">true</span>;
+<h3 id="代码实现"><a href="#代码实现" class="headerlink" title="代码实现"></a>代码实现</h3><pre><code class="hljs JavaScript" data-language="JavaScript"><span class="hljs-keyword">function</span> <span class="hljs-title function_">isEven</span>(<span class="hljs-params">n</span>) &#123;
+  <span class="hljs-keyword">if</span> (n === <span class="hljs-number">0</span>) &#123;
+    <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
   &#125;
 
-  <span class="keyword">if</span> (n === <span class="number">1</span>) &#123;
-    <span class="keyword">return</span> <span class="literal">false</span>;
+  <span class="hljs-keyword">if</span> (n === <span class="hljs-number">1</span>) &#123;
+    <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
   &#125;
   
-  <span class="keyword">return</span> <span class="title function_">isEven</span>(n - <span class="number">2</span>);
+  <span class="hljs-keyword">return</span> <span class="hljs-title function_">isEven</span>(n - <span class="hljs-number">2</span>);
 &#125;
 
-<span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="title function_">isEven</span>(<span class="number">50</span>)); <span class="comment">// true</span>
-<span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="title function_">isEven</span>(<span class="number">75</span>)); <span class="comment">// false</span></code></pre>
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title function_">isEven</span>(<span class="hljs-number">50</span>)); <span class="hljs-comment">// true</span>
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title function_">isEven</span>(<span class="hljs-number">75</span>)); <span class="hljs-comment">// false</span></code></pre>
 
 <h3 id="思考：负数会发生什么？"><a href="#思考：负数会发生什么？" class="headerlink" title="思考：负数会发生什么？"></a>思考：负数会发生什么？</h3><p>如果执行：</p>
-<pre><div class="caption"><span>Text</span></div><code class="highlight Plain" data-language="Plain">console.log(isEven(-1));</code></pre>
+<pre><div class="caption"><span>Text</span></div><code class="hljs Plain" data-language="Plain">console.log(isEven(-1));</code></pre>
 
 <p>因为数字不断减小，永远无法到达 0 或 1，所以递归无法正常结束。</p>
 <p>解决方法：遇到负数时，先将它转换成正数。</p>
-<pre><code class="highlight JavaScript" data-language="JavaScript"><span class="keyword">function</span> <span class="title function_">isEven</span>(<span class="params">n</span>) &#123;
-  <span class="keyword">if</span> (n &lt; <span class="number">0</span>) &#123;
-    <span class="keyword">return</span> <span class="title function_">isEven</span>(-n);
+<pre><code class="hljs JavaScript" data-language="JavaScript"><span class="hljs-keyword">function</span> <span class="hljs-title function_">isEven</span>(<span class="hljs-params">n</span>) &#123;
+  <span class="hljs-keyword">if</span> (n &lt; <span class="hljs-number">0</span>) &#123;
+    <span class="hljs-keyword">return</span> <span class="hljs-title function_">isEven</span>(-n);
   &#125;
 
-  <span class="keyword">if</span> (n === <span class="number">0</span>) &#123;
-    <span class="keyword">return</span> <span class="literal">true</span>;
+  <span class="hljs-keyword">if</span> (n === <span class="hljs-number">0</span>) &#123;
+    <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
   &#125;
 
-  <span class="keyword">if</span> (n === <span class="number">1</span>) &#123;
-    <span class="keyword">return</span> <span class="literal">false</span>;
+  <span class="hljs-keyword">if</span> (n === <span class="hljs-number">1</span>) &#123;
+    <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
   &#125;
 
-  <span class="keyword">return</span> <span class="title function_">isEven</span>(n - <span class="number">2</span>);
+  <span class="hljs-keyword">return</span> <span class="hljs-title function_">isEven</span>(n - <span class="hljs-number">2</span>);
 &#125;</code></pre>
 
 <p>这样，<code>isEven(-1)</code> 就会转化为 <code>isEven(1)</code>，最终返回 <code>false</code>。</p>
 <hr>
 <h2 id="四、深度比较对象-deepEqual"><a href="#四、深度比较对象-deepEqual" class="headerlink" title="四、深度比较对象 deepEqual()"></a>四、深度比较对象 deepEqual()</h2><p>假设有两个对象：</p>
-<pre><div class="caption"><span>Text</span></div><code class="highlight Plain" data-language="Plain">let obj1 = &#123;
+<pre><div class="caption"><span>Text</span></div><code class="hljs Plain" data-language="Plain">let obj1 = &#123;
   name: &quot;Tom&quot;,
   age: 18
 &#125;;
@@ -582,17 +582,17 @@ let obj2 = &#123;
 </ol>
 <p>如果属性值还是对象，就再次调用 <code>deepEqual()</code>。</p>
 <h3 id="for-in：遍历对象的属性名"><a href="#for-in：遍历对象的属性名" class="headerlink" title="for...in：遍历对象的属性名"></a><strong>for...in：遍历对象的属性名</strong></h3><p>例如：</p>
-<pre><code class="highlight JavaScript" data-language="JavaScript"><span class="keyword">let</span> student = &#123;
-  <span class="attr">name</span>: <span class="string">&quot;Tom&quot;</span>,
-  <span class="attr">age</span>: <span class="number">18</span>
+<pre><code class="hljs JavaScript" data-language="JavaScript"><span class="hljs-keyword">let</span> student = &#123;
+  <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;Tom&quot;</span>,
+  <span class="hljs-attr">age</span>: <span class="hljs-number">18</span>
 &#125;;
 
-<span class="keyword">for</span> (<span class="keyword">let</span> key <span class="keyword">in</span> student) &#123;
-  <span class="variable language_">console</span>.<span class="title function_">log</span>(key);
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> key <span class="hljs-keyword">in</span> student) &#123;
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(key);
 &#125;</code></pre>
 
 <p>输出：</p>
-<pre><code class="highlight JavaScript" data-language="JavaScript">name
+<pre><code class="hljs JavaScript" data-language="JavaScript">name
 age</code></pre>
 
 <ul>
@@ -601,63 +601,63 @@ age</code></pre>
 <li><p><code>for...in</code> 常用于遍历对象中的属性名。</p>
 </li>
 </ul>
-<h3 id="key-in-b：判断对象中是否存在某个属性"><a href="#key-in-b：判断对象中是否存在某个属性" class="headerlink" title="key in b：判断对象中是否存在某个属性"></a><strong>key in b：判断对象中是否存在某个属性</strong></h3><pre><code class="highlight JavaScript" data-language="JavaScript"><span class="keyword">let</span> student = &#123;
-  <span class="attr">name</span>: <span class="string">&quot;Tom&quot;</span>,
-  <span class="attr">age</span>: <span class="number">18</span>
+<h3 id="key-in-b：判断对象中是否存在某个属性"><a href="#key-in-b：判断对象中是否存在某个属性" class="headerlink" title="key in b：判断对象中是否存在某个属性"></a><strong>key in b：判断对象中是否存在某个属性</strong></h3><pre><code class="hljs JavaScript" data-language="JavaScript"><span class="hljs-keyword">let</span> student = &#123;
+  <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;Tom&quot;</span>,
+  <span class="hljs-attr">age</span>: <span class="hljs-number">18</span>
 &#125;;
 
-<span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">&quot;name&quot;</span> <span class="keyword">in</span> student); <span class="comment">// true</span>
-<span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">&quot;score&quot;</span> <span class="keyword">in</span> student); <span class="comment">// false</span></code></pre>
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;name&quot;</span> <span class="hljs-keyword">in</span> student); <span class="hljs-comment">// true</span>
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;score&quot;</span> <span class="hljs-keyword">in</span> student); <span class="hljs-comment">// false</span></code></pre>
 
-<h3 id="a-key-：获取属性对应的值-key-value"><a href="#a-key-：获取属性对应的值-key-value" class="headerlink" title="**a[key]：获取属性对应的值 key value   **"></a>**a[key]：获取属性对应的值 key value   **</h3><pre><code class="highlight JavaScript" data-language="JavaScript"><span class="keyword">let</span> key = <span class="string">&quot;name&quot;</span>;
+<h3 id="a-key-：获取属性对应的值-key-value"><a href="#a-key-：获取属性对应的值-key-value" class="headerlink" title="**a[key]：获取属性对应的值 key value   **"></a>**a[key]：获取属性对应的值 key value   **</h3><pre><code class="hljs JavaScript" data-language="JavaScript"><span class="hljs-keyword">let</span> key = <span class="hljs-string">&quot;name&quot;</span>;
 
-<span class="keyword">let</span> student = &#123;
-  <span class="attr">name</span>: <span class="string">&quot;Tom&quot;</span>
+<span class="hljs-keyword">let</span> student = &#123;
+  <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;Tom&quot;</span>
 &#125;;
 
-<span class="variable language_">console</span>.<span class="title function_">log</span>(student[key]); <span class="comment">// Tom</span></code></pre>
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(student[key]); <span class="hljs-comment">// Tom</span></code></pre>
 
 
 
-<pre><code class="highlight JavaScript" data-language="JavaScript"><span class="keyword">function</span> <span class="title function_">deepEqual</span>(<span class="params">a, b</span>) &#123;
+<pre><code class="hljs JavaScript" data-language="JavaScript"><span class="hljs-keyword">function</span> <span class="hljs-title function_">deepEqual</span>(<span class="hljs-params">a, b</span>) &#123;
 
-  <span class="comment">// 1. 如果两个值相同，直接返回 true</span>
-  <span class="keyword">if</span> (a === b) &#123;
-    <span class="keyword">return</span> <span class="literal">true</span>;
+  <span class="hljs-comment">// 1. 如果两个值相同，直接返回 true</span>
+  <span class="hljs-keyword">if</span> (a === b) &#123;
+    <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
   &#125;
 
-  <span class="comment">// 2. 如果其中一个不是对象，返回 false</span>
-  <span class="keyword">if</span> (<span class="keyword">typeof</span> a !== <span class="string">&quot;object&quot;</span> || <span class="keyword">typeof</span> b !== <span class="string">&quot;object&quot;</span> ||
-      a === <span class="literal">null</span> || b === <span class="literal">null</span>) &#123;
-    <span class="keyword">return</span> <span class="literal">false</span>;
+  <span class="hljs-comment">// 2. 如果其中一个不是对象，返回 false</span>
+  <span class="hljs-keyword">if</span> (<span class="hljs-keyword">typeof</span> a !== <span class="hljs-string">&quot;object&quot;</span> || <span class="hljs-keyword">typeof</span> b !== <span class="hljs-string">&quot;object&quot;</span> ||
+      a === <span class="hljs-literal">null</span> || b === <span class="hljs-literal">null</span>) &#123;
+    <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
   &#125;
 
-  <span class="comment">// 3. 遍历 a 对象的所有属性</span>
-  <span class="keyword">for</span> (<span class="keyword">let</span> key <span class="keyword">in</span> a) &#123;
+  <span class="hljs-comment">// 3. 遍历 a 对象的所有属性</span>
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> key <span class="hljs-keyword">in</span> a) &#123;
 
-    <span class="comment">// 如果 b 中没有这个属性，返回 false</span>
-    <span class="keyword">if</span> (!(key <span class="keyword">in</span> b)) &#123;
-      <span class="keyword">return</span> <span class="literal">false</span>;
+    <span class="hljs-comment">// 如果 b 中没有这个属性，返回 false</span>
+    <span class="hljs-keyword">if</span> (!(key <span class="hljs-keyword">in</span> b)) &#123;
+      <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
     &#125;
 
-    <span class="comment">// 递归比较两个对象中对应属性的值</span>
-    <span class="keyword">if</span> (!<span class="title function_">deepEqual</span>(a[key], b[key])) &#123;
-      <span class="keyword">return</span> <span class="literal">false</span>;
-    &#125;
-  &#125;
-
-  <span class="comment">// 4. 检查 b 是否还有 a 中没有的属性</span>
-  <span class="keyword">for</span> (<span class="keyword">let</span> key <span class="keyword">in</span> b) &#123;
-    <span class="keyword">if</span> (!(key <span class="keyword">in</span> a)) &#123;
-      <span class="keyword">return</span> <span class="literal">false</span>;
+    <span class="hljs-comment">// 递归比较两个对象中对应属性的值</span>
+    <span class="hljs-keyword">if</span> (!<span class="hljs-title function_">deepEqual</span>(a[key], b[key])) &#123;
+      <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
     &#125;
   &#125;
 
-  <span class="keyword">return</span> <span class="literal">true</span>;
+  <span class="hljs-comment">// 4. 检查 b 是否还有 a 中没有的属性</span>
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> key <span class="hljs-keyword">in</span> b) &#123;
+    <span class="hljs-keyword">if</span> (!(key <span class="hljs-keyword">in</span> a)) &#123;
+      <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
+    &#125;
+  &#125;
+
+  <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
 &#125;</code></pre>
 
 <p>假设：</p>
-<pre><div class="caption"><span>Text</span></div><code class="highlight Plain" data-language="Plain">let obj1 = &#123;
+<pre><div class="caption"><span>Text</span></div><code class="hljs Plain" data-language="Plain">let obj1 = &#123;
   name: &quot;Tom&quot;,
   score: &#123;
     math: 90
