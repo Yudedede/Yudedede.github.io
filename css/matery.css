@@ -304,6 +304,61 @@ header .brand-logo .waves-effect {
     vertical-align: top;
 }
 
+@media only screen and (max-width: 992px) {
+    #navContainer {
+        display: grid;
+        grid-template-columns: 48px minmax(0, 1fr) 48px;
+        align-items: center;
+    }
+
+    #navContainer > .sidenav-trigger {
+        grid-area: 1 / 1;
+        margin: 0;
+        text-align: center;
+    }
+
+    #navContainer > .brand-logo {
+        grid-area: 1 / 2;
+        position: static;
+        transform: none;
+        display: flex;
+        justify-content: center;
+    }
+
+    #navContainer .brand-logo > a {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        max-width: 100%;
+    }
+
+    #navContainer .brand-logo .logo-img {
+        flex: none;
+        height: 36px;
+        padding: 0;
+    }
+
+    #navContainer .brand-logo .logo-span {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    #navContainer > .nav-menu {
+        grid-area: 1 / 3;
+    }
+
+    #navContainer > .nav-menu > li {
+        width: 100%;
+    }
+
+    #navContainer > .nav-menu > li > a {
+        padding: 0;
+        text-align: center;
+    }
+}
+
 header .button-collapse i {
     font-size: 1.5rem;
 }
