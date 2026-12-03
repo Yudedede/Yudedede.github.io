@@ -4,7 +4,7 @@
 
 <head>
     <meta charset="utf-8">
-    <meta name="keywords" content="第二次测试, 海德尔的博客">
+    <meta name="keywords" content="测试md, 海德尔的博客">
     <meta name="description" content="">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
@@ -16,7 +16,7 @@
     <!-- Global site tag (gtag.js) - Google Analytics -->
 
 
-    <title>第二次测试 | 海德尔的博客</title>
+    <title>测试md | 海德尔的博客</title>
     <link rel="icon" type="image/png" href="/favicon.png">
 
     <link rel="stylesheet" type="text/css" href="/libs/awesome/css/all.css">
@@ -311,12 +311,12 @@
 
 
 
-<div class="bg-cover pd-header post-cover" style="background-image: url('/medias/featureimages/5.jpg')">
+<div class="bg-cover pd-header post-cover" style="background-image: url('/medias/featureimages/1.jpg')">
     <div class="container" style="right: 0px;left: 0px;">
         <div class="row">
             <div class="col s12 m12 l12">
                 <div class="brand">
-                    <h1 class="description center-align post-title">第二次测试</h1>
+                    <h1 class="description center-align post-title">测试md</h1>
                 </div>
             </div>
         </div>
@@ -465,7 +465,223 @@
 
         <div class="card-content article-card-content">
             <div id="articleContent" class="markdown-content">
-                <p>111</p>
+                <h1 id="递归函数（Recursive-Function）"><a href="#递归函数（Recursive-Function）" class="headerlink" title="递归函数（Recursive Function）"></a>递归函数（Recursive Function）</h1><p>用普通循环写：</p>
+<pre><code class="highlight JavaScript" data-language="JavaScript"><span class="keyword">function</span> <span class="title function_">sum</span>(<span class="params">n</span>) &#123;
+  <span class="keyword">let</span> total = <span class="number">0</span>;
+
+  <span class="keyword">for</span> (<span class="keyword">let</span> i = <span class="number">1</span>; i &lt;= n; i++) &#123;
+    total += i;
+  &#125;
+
+  <span class="keyword">return</span> total;
+&#125;
+
+<span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="title function_">sum</span>(<span class="number">5</span>)); <span class="comment">// 15</span></code></pre>
+
+<p>现在我们不用循环，试试递归。</p>
+<pre><code class="highlight JavaScript" data-language="JavaScript"><span class="keyword">function</span> <span class="title function_">sum</span>(<span class="params">n</span>) &#123;
+  <span class="keyword">if</span> (n === <span class="number">1</span>) &#123;
+    <span class="keyword">return</span> <span class="number">1</span>;
+  &#125;
+
+  <span class="keyword">return</span> n + <span class="title function_">sum</span>(n - <span class="number">1</span>);
+&#125;
+
+<span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="title function_">sum</span>(<span class="number">5</span>)); <span class="comment">// 15</span></code></pre>
+
+
+
+<p>5+sum4</p>
+<p>4+sum3</p>
+<p>3+sum2</p>
+<h2 id="一、什么是递归函数？"><a href="#一、什么是递归函数？" class="headerlink" title="一、什么是递归函数？"></a>一、什么是递归函数？</h2><p>递归函数（Recursive Function），指的是<strong>在函数内部调用函数自身的一种编程方式</strong>。</p>
+<p>简单来说，就是一个函数在执行过程中，将当前问题转化成一个规模更小、但解决方法相同的问题，然后再次调用自己，直到问题足够简单，可以直接得到答案。</p>
+<p><strong>把大问题不断拆分成更小的同类问题。</strong></p>
+<h2 id="二、递归函数的两个核心组成部分"><a href="#二、递归函数的两个核心组成部分" class="headerlink" title="二、递归函数的两个核心组成部分"></a>二、递归函数的两个核心组成部分</h2><p>一个完整的递归函数通常包含两个重要部分。</p>
+<h3 id="递归出口（Base-Case）"><a href="#递归出口（Base-Case）" class="headerlink" title="递归出口（Base Case）"></a>递归出口（Base Case）</h3><p>递归出口是指问题已经简单到可以直接得到答案，不需要继续调用自身的情况。</p>
+<p>例如：</p>
+<pre><div class="caption"><span>Text</span></div><code class="highlight Plain" data-language="Plain">if (n === 0) &#123;
+  return 1;
+&#125;</code></pre>
+
+<p>当 n 等于 0 时，直接返回结果，停止继续递归。</p>
+<p>如果没有递归出口，函数就会不断调用自己。</p>
+<h3 id="递归关系（Recursive-Case）"><a href="#递归关系（Recursive-Case）" class="headerlink" title="递归关系（Recursive Case）"></a>递归关系（Recursive Case）</h3><p>递归关系是指将当前问题转化为一个规模更小的同类问题，并通过再次调用函数来解决。</p>
+<p>例如：</p>
+<pre><div class="caption"><span>Text</span></div><code class="highlight Plain" data-language="Plain">return n + sum(n - 1);</code></pre>
+
+<h2 id="三、使用递归判断奇数和偶数"><a href="#三、使用递归判断奇数和偶数" class="headerlink" title="三、使用递归判断奇数和偶数"></a>三、使用递归判断奇数和偶数</h2><h3 id="题目描述"><a href="#题目描述" class="headerlink" title="题目描述"></a>题目描述</h3><p>定义一个递归函数 <code>isEven</code>，接收一个正整数，判断它是奇数还是偶数，并返回一个布尔值（Boolean）。</p>
+<p>题目给出了以下判断规则：</p>
+<ul>
+<li><p>0 是偶数。</p>
+</li>
+<li><p>1 是奇数。</p>
+</li>
+<li><p>对于其他数字 N，它的奇偶性与 N - 2 相同。</p>
+</li>
+<li><p>7 5 3 1</p>
+</li>
+</ul>
+<h3 id="代码实现"><a href="#代码实现" class="headerlink" title="代码实现"></a>代码实现</h3><pre><code class="highlight JavaScript" data-language="JavaScript"><span class="keyword">function</span> <span class="title function_">isEven</span>(<span class="params">n</span>) &#123;
+  <span class="keyword">if</span> (n === <span class="number">0</span>) &#123;
+    <span class="keyword">return</span> <span class="literal">true</span>;
+  &#125;
+
+  <span class="keyword">if</span> (n === <span class="number">1</span>) &#123;
+    <span class="keyword">return</span> <span class="literal">false</span>;
+  &#125;
+  
+  <span class="keyword">return</span> <span class="title function_">isEven</span>(n - <span class="number">2</span>);
+&#125;
+
+<span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="title function_">isEven</span>(<span class="number">50</span>)); <span class="comment">// true</span>
+<span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="title function_">isEven</span>(<span class="number">75</span>)); <span class="comment">// false</span></code></pre>
+
+<h3 id="思考：负数会发生什么？"><a href="#思考：负数会发生什么？" class="headerlink" title="思考：负数会发生什么？"></a>思考：负数会发生什么？</h3><p>如果执行：</p>
+<pre><div class="caption"><span>Text</span></div><code class="highlight Plain" data-language="Plain">console.log(isEven(-1));</code></pre>
+
+<p>因为数字不断减小，永远无法到达 0 或 1，所以递归无法正常结束。</p>
+<p>解决方法：遇到负数时，先将它转换成正数。</p>
+<pre><code class="highlight JavaScript" data-language="JavaScript"><span class="keyword">function</span> <span class="title function_">isEven</span>(<span class="params">n</span>) &#123;
+  <span class="keyword">if</span> (n &lt; <span class="number">0</span>) &#123;
+    <span class="keyword">return</span> <span class="title function_">isEven</span>(-n);
+  &#125;
+
+  <span class="keyword">if</span> (n === <span class="number">0</span>) &#123;
+    <span class="keyword">return</span> <span class="literal">true</span>;
+  &#125;
+
+  <span class="keyword">if</span> (n === <span class="number">1</span>) &#123;
+    <span class="keyword">return</span> <span class="literal">false</span>;
+  &#125;
+
+  <span class="keyword">return</span> <span class="title function_">isEven</span>(n - <span class="number">2</span>);
+&#125;</code></pre>
+
+<p>这样，<code>isEven(-1)</code> 就会转化为 <code>isEven(1)</code>，最终返回 <code>false</code>。</p>
+<hr>
+<h2 id="四、深度比较对象-deepEqual"><a href="#四、深度比较对象-deepEqual" class="headerlink" title="四、深度比较对象 deepEqual()"></a>四、深度比较对象 deepEqual()</h2><p>假设有两个对象：</p>
+<pre><div class="caption"><span>Text</span></div><code class="highlight Plain" data-language="Plain">let obj1 = &#123;
+  name: &quot;Tom&quot;,
+  age: 18
+&#125;;
+
+let obj2 = &#123;
+  name: &quot;Tom&quot;,
+  age: 18
+&#125;;</code></pre>
+
+<p>我们要做的事情其实只有三步：</p>
+<ol>
+<li><p>判断两个值是不是完全相同。</p>
+</li>
+<li><p>如果不是，判断它们是不是对象。</p>
+</li>
+<li><p>如果都是对象，就逐个比较里面的属性值。</p>
+</li>
+</ol>
+<p>如果属性值还是对象，就再次调用 <code>deepEqual()</code>。</p>
+<h3 id="for-in：遍历对象的属性名"><a href="#for-in：遍历对象的属性名" class="headerlink" title="for...in：遍历对象的属性名"></a><strong>for...in：遍历对象的属性名</strong></h3><p>例如：</p>
+<pre><code class="highlight JavaScript" data-language="JavaScript"><span class="keyword">let</span> student = &#123;
+  <span class="attr">name</span>: <span class="string">&quot;Tom&quot;</span>,
+  <span class="attr">age</span>: <span class="number">18</span>
+&#125;;
+
+<span class="keyword">for</span> (<span class="keyword">let</span> key <span class="keyword">in</span> student) &#123;
+  <span class="variable language_">console</span>.<span class="title function_">log</span>(key);
+&#125;</code></pre>
+
+<p>输出：</p>
+<pre><code class="highlight JavaScript" data-language="JavaScript">name
+age</code></pre>
+
+<ul>
+<li><p><code>for...of</code> 常用于遍历数组中的元素。</p>
+</li>
+<li><p><code>for...in</code> 常用于遍历对象中的属性名。</p>
+</li>
+</ul>
+<h3 id="key-in-b：判断对象中是否存在某个属性"><a href="#key-in-b：判断对象中是否存在某个属性" class="headerlink" title="key in b：判断对象中是否存在某个属性"></a><strong>key in b：判断对象中是否存在某个属性</strong></h3><pre><code class="highlight JavaScript" data-language="JavaScript"><span class="keyword">let</span> student = &#123;
+  <span class="attr">name</span>: <span class="string">&quot;Tom&quot;</span>,
+  <span class="attr">age</span>: <span class="number">18</span>
+&#125;;
+
+<span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">&quot;name&quot;</span> <span class="keyword">in</span> student); <span class="comment">// true</span>
+<span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">&quot;score&quot;</span> <span class="keyword">in</span> student); <span class="comment">// false</span></code></pre>
+
+<h3 id="a-key-：获取属性对应的值-key-value"><a href="#a-key-：获取属性对应的值-key-value" class="headerlink" title="**a[key]：获取属性对应的值 key value   **"></a>**a[key]：获取属性对应的值 key value   **</h3><pre><code class="highlight JavaScript" data-language="JavaScript"><span class="keyword">let</span> key = <span class="string">&quot;name&quot;</span>;
+
+<span class="keyword">let</span> student = &#123;
+  <span class="attr">name</span>: <span class="string">&quot;Tom&quot;</span>
+&#125;;
+
+<span class="variable language_">console</span>.<span class="title function_">log</span>(student[key]); <span class="comment">// Tom</span></code></pre>
+
+
+
+<pre><code class="highlight JavaScript" data-language="JavaScript"><span class="keyword">function</span> <span class="title function_">deepEqual</span>(<span class="params">a, b</span>) &#123;
+
+  <span class="comment">// 1. 如果两个值相同，直接返回 true</span>
+  <span class="keyword">if</span> (a === b) &#123;
+    <span class="keyword">return</span> <span class="literal">true</span>;
+  &#125;
+
+  <span class="comment">// 2. 如果其中一个不是对象，返回 false</span>
+  <span class="keyword">if</span> (<span class="keyword">typeof</span> a !== <span class="string">&quot;object&quot;</span> || <span class="keyword">typeof</span> b !== <span class="string">&quot;object&quot;</span> ||
+      a === <span class="literal">null</span> || b === <span class="literal">null</span>) &#123;
+    <span class="keyword">return</span> <span class="literal">false</span>;
+  &#125;
+
+  <span class="comment">// 3. 遍历 a 对象的所有属性</span>
+  <span class="keyword">for</span> (<span class="keyword">let</span> key <span class="keyword">in</span> a) &#123;
+
+    <span class="comment">// 如果 b 中没有这个属性，返回 false</span>
+    <span class="keyword">if</span> (!(key <span class="keyword">in</span> b)) &#123;
+      <span class="keyword">return</span> <span class="literal">false</span>;
+    &#125;
+
+    <span class="comment">// 递归比较两个对象中对应属性的值</span>
+    <span class="keyword">if</span> (!<span class="title function_">deepEqual</span>(a[key], b[key])) &#123;
+      <span class="keyword">return</span> <span class="literal">false</span>;
+    &#125;
+  &#125;
+
+  <span class="comment">// 4. 检查 b 是否还有 a 中没有的属性</span>
+  <span class="keyword">for</span> (<span class="keyword">let</span> key <span class="keyword">in</span> b) &#123;
+    <span class="keyword">if</span> (!(key <span class="keyword">in</span> a)) &#123;
+      <span class="keyword">return</span> <span class="literal">false</span>;
+    &#125;
+  &#125;
+
+  <span class="keyword">return</span> <span class="literal">true</span>;
+&#125;</code></pre>
+
+<p>假设：</p>
+<pre><div class="caption"><span>Text</span></div><code class="highlight Plain" data-language="Plain">let obj1 = &#123;
+  name: &quot;Tom&quot;,
+  score: &#123;
+    math: 90
+  &#125;
+&#125;;
+
+let obj2 = &#123;
+  name: &quot;Tom&quot;,
+  score: &#123;
+    math: 90
+  &#125;
+&#125;;</code></pre>
+
+<p>执行过程：</p>
+<p><strong>第一次调用：比较最外层对象</strong></p>
+<p><code>deepEqual(obj1, obj2)</code></p>
+<p>比较 name 和 score</p>
+<p><strong>发现 score 还是一个对象</strong></p>
+<p><code>deepEqual(obj1.score, obj2.score)</code></p>
+<p>第二次调用，进入下一层</p>
+<p><strong>比较 math</strong></p>
+<p><code>deepEqual(90, 90)</code></p>
+<p>返回 true</p>
+<p>最终返回 true</p>
 
                 
             </div>
@@ -492,7 +708,7 @@
                     </i>
                 </span>
                 <span class="reprint-info">
-                    <a href="https://yudedede.github.io/2026/12/03/di-er-ci-ce-shi/">https://yudedede.github.io/2026/12/03/di-er-ci-ce-shi/</a>
+                    <a href="https://yudedede.github.io/2026/12/03/ce-shi-md/">https://yudedede.github.io/2026/12/03/ce-shi-md/</a>
                 </span>
             </div>
             <div class="reprint__notice">
@@ -697,54 +913,18 @@
 <article id="prenext-posts" class="prev-next articles">
     <div class="row article-row">
         
-        <div class="article col s12 m6" data-aos="fade-up">
+        <div class="article col s12 m6" data-aos="fade-up" data-aos="fade-up">
             <div class="article-badge left-badge text-color">
-                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+                <i class="far fa-dot-circle"></i>&nbsp;本篇
+            </div>
             <div class="card">
-                <a href="/2026/12/03/js-bi-ji/">
+                <a href="/2026/12/03/ce-shi-md/">
                     <div class="card-image">
                         
                         
-                        <img src="/medias/featureimages/13.jpg" class="responsive-img" alt="js笔记">
+                        <img src="/medias/featureimages/1.jpg" class="responsive-img" alt="测试md">
                         
-                        <span class="card-title">js笔记</span>
-                    </div>
-                </a>
-                <div class="card-content article-content">
-                    <div class="summary block-with-text">
-                        
-                            
-                        
-                    </div>
-                    <div class="publish-info">
-                        <span class="publish-date">
-                            <i class="far fa-clock fa-fw icon-date"></i>2026-12-03
-                        </span>
-                        <span class="publish-author">
-                            
-                            <i class="fas fa-user fa-fw"></i>
-                            海德尔
-                            
-                        </span>
-                    </div>
-                </div>
-                
-            </div>
-        </div>
-        
-        
-        <div class="article col s12 m6" data-aos="fade-up">
-            <div class="article-badge right-badge text-color">
-                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
-            </div>
-            <div class="card">
-                <a href="/2026/12/03/test/">
-                    <div class="card-image">
-                        
-                        
-                        <img src="/medias/featureimages/10.jpg" class="responsive-img" alt="test">
-                        
-                        <span class="card-title">test</span>
+                        <span class="card-title">测试md</span>
                     </div>
                 </a>
                 <div class="card-content article-content">
@@ -765,17 +945,43 @@
                         </span>
                     </div>
                 </div>
+
                 
-                <div class="card-action article-tags">
-                    
-                    <a href="/tags/test/">
-                        <span class="chip bg-color">test</span>
-                    </a>
-                    
-                    <a href="/tags/%E5%88%9D%E5%A7%8B/">
-                        <span class="chip bg-color">初始</span>
-                    </a>
-                    
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/2026/12/03/js-bi-ji/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/featureimages/13.jpg" class="responsive-img" alt="js笔记">
+                        
+                        <span class="card-title">js笔记</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-03
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-user fa-fw"></i>
+                            海德尔
+                            
+                        </span>
+                    </div>
                 </div>
                 
             </div>
