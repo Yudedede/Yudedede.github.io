@@ -4,11 +4,32 @@
   
     
     <entry>
+      <title>test</title>
+      <link href="/2026/12/03/test/"/>
+      <url>/2026/12/03/test/</url>
+      
+        <content type="html"><![CDATA[<p>这个能不能实现</p>]]></content>
+      
+      
+      
+        <tags>
+            
+            <tag> test </tag>
+            
+            <tag> 初始 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
       <title>测试一下</title>
       <link href="/2026/11/22/ce-shi-yi-xia/"/>
       <url>/2026/11/22/ce-shi-yi-xia/</url>
       
-        <content type="html"><![CDATA[<p>感觉好高级这个</p>]]></content>
+        <content type="html"><![CDATA[<p>感觉好高级这个 测试一下可视化平台可不可用</p>]]></content>
       
       
       
